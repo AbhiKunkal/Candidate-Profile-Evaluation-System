@@ -1,0 +1,59 @@
+{
+  "_comment": "This is a CONCEPTUAL NoSQL document structure. In practice, this could be stored in MongoDB, a JSON column in PostgreSQL, or as a JSON file. The structure demonstrates denormalized data suitable for fast reads.",
+  
+  "evaluation_id": "eval_001",
+  "timestamp": "2026-02-05T16:30:00Z",
+  
+  "inputs": {
+    "years_experience": 2,
+    "num_projects": 3,
+    "skill_match": "High",
+    "learning_velocity": "Medium",
+    "role_readiness": "Partially Ready"
+  },
+  
+  "scoring_breakdown": {
+    "experience": {
+      "input_value": 2,
+      "score": 18,
+      "max_score": 25,
+      "bucket": "2 years → 18 points"
+    },
+    "projects": {
+      "input_value": 3,
+      "score": 25,
+      "max_score": 25,
+      "bucket": "3+ projects → 25 points (max)"
+    },
+    "skill_match": {
+      "input_value": "High",
+      "score": 20,
+      "max_score": 20,
+      "bucket": "High → 20 points"
+    },
+    "learning_velocity": {
+      "input_value": "Medium",
+      "score": 10,
+      "max_score": 15,
+      "bucket": "Medium → 10 points"
+    },
+    "role_readiness": {
+      "input_value": "Partially Ready",
+      "score": 8,
+      "max_score": 15,
+      "bucket": "Partially Ready → 8 points"
+    }
+  },
+  
+  "result": {
+    "total_score": 81,
+    "fit_category": "Strong Fit",
+    "category_thresholds": {
+      "not_ready": "0-39",
+      "potential_fit": "40-69",
+      "strong_fit": "70-100"
+    }
+  },
+  
+  "explanation": "Experience (2 years): 18/25 points\nProjects (3 completed): 25/25 points\nSkill Match (High): 20/20 points\nLearning Velocity (Medium): 10/15 points\nRole Readiness (Partially Ready): 8/15 points\n\nTotal Score: 81/100 → Strong Fit"
+}
